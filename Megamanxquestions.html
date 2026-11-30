@@ -2,62 +2,56 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mega Man X Questionnaire</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
-    .question { margin-bottom: 1.5rem; }
-    label { display: block; font-weight: bold; margin-bottom: 0.5rem; }
-    .inline-label { font-weight: normal; display: inline-block; margin-right: 1rem; }
-    input[type="text"], input[type="email"], select, textarea { width: 100%; padding: 0.5rem; box-sizing: border-box; }
-    button { padding: 0.75rem 1.5rem; background: #0969da; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    body { font-family: sans-serif; max-width: 500px; margin: 40px auto; }
+    .option { display: block; margin: 10px 0; cursor: pointer; }
+    button { margin-top: 15px; padding: 8px 16px; cursor: pointer; }
+    #result { font-weight: bold; margin-top: 15px; }
   </style>
 </head>
 <body>
 
-  <h1>Mega Man X Questionnaire</h1>
-  <p>Answer a few questions about the Mega Man X series.</p>
-
-  <!-- Back end for the Questionnaire -->
-  <form action="https://formsubmit.co" method="POST">
+  <h3>Who is the main villain fo Mega Man X1-X7</h3>
+  
+  <form id="quizForm">
+    <label class="option">
+      <input type="radio" name="q1" value="a"> Sigma
+    </label>
+    <label class="option">
+      <input type="radio" name="q1" value="b"> Vile
+    </label>
+    <label class="option">
+      <input type="radio" name="q1" value="c"> Colonel
+    </label>
     
-    
-
-    <!-- Single Choice (Radio Buttons) -->
-    <div class="question">
-      <label>2. How satisfied are you with our service?</label>
-      <label class="inline-label"><input type="radio" name="satisfaction" value="Satisfied" required> Satisfied</label>
-      <label class="inline-label"><input type="radio" name="satisfaction" value="Neutral"> Neutral</label>
-      <label class="inline-label"><input type="radio" name="satisfaction" value="Dissatisfied"> Dissatisfied</label>
-    </div>
-
-    <!-- Multiple Choice (Checkboxes) -->
-    <div class="question">
-      <label>3. Which features do you use? (Select all that apply)</label>
-      <label class="inline-label"><input type="checkbox" name="features" value="Dashboard"> Dashboard</label>
-      <label class="inline-label"><input type="checkbox" name="features" value="Reports"> Reports</label>
-      <label class="inline-label"><input type="checkbox" name="features" value="API"> API</label>
-    </div>
-
-    <!-- Dropdown Menu -->
-    <div class="question">
-      <label for="role">4. What is your primary role?</label>
-      <select id="role" name="role">
-        <option value="developer">Developer</option>
-        <option value="designer">Designer</option>
-        <option value="manager">Manager</option>
-        <option value="other">Other</option>
-      </select>
-    </div>
-
-    <!-- Long Text Input -->
-    <div class="question">
-      <label for="comments">5. Any additional comments?</label>
-      <textarea id="comments" name="comments" rows="4"></textarea>
-    </div>
-
-    <button type="submit">Submit Questionnaire</button>
+    <button type="button" onclick="checkAnswer()">Submit Answer</button>
   </form>
+
+  <p id="result"></p>
+
+  <script>
+    function checkAnswer() {
+      const correctAnswer = "a";
+      const selected = document.querySelector('input[name="q1"]:checked');
+      const resultText = document.getElementById("result");
+
+      if (!selected) {
+        resultText.textContent = "Please select an option first.";
+        resultText.style.color = "orange";
+        return;
+      }
+
+      if (selected.value === correctAnswer) {
+        resultText.textContent = "Correct!";
+        resultText.style.color = "green";
+      } else {
+        resultText.textContent = "Incorrect. Try again!";
+        resultText.style.color = "red";
+      }
+    }
+  </script>
+
 
 </body>
 </html>
