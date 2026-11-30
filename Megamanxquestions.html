@@ -95,11 +95,21 @@
     <body>
         <div class="container">
             <h2>Mega Man X Questionnare</h2>
-            <form id="Questionnare">
+           <form id="surveyForm">
 
                 <!--Question 1: Who is the main villain of Mega Man X1-X7-->
                 <div class="question">
-                <label for="villain">Who is the main villain of Mega Man X1-X7?</label>
-                <input type="text" id="villain" villain="Sigma" required>
-                </div>
+                <label>1. Who is the main villain of Mega Man X1-7</label>
+      <label><input type="radio" name="Sigma" value="correct" required> correct</label>
+      <label><input type="radio" name="Vile" value="incorrect"> incorrect</label>
+      <label><input type="radio" name="Colonel" value="incorrect"> incorrect</label>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit">Submit Questionnare</button>
+    <div class="success-message" id="successMessage">
+         Thank you for Completing the Mega Man X Questionnare Mega Man X Fans!
+    </div>
+</form>
+</div>
     </body>
