@@ -26,19 +26,26 @@
   <a href="Megamanxquestions.html">Mega Man X Questionnare</a>
   <a href="Megamanxgamedisplay.html">Mega Man X Game Display</a>
   </nav>
-  <form id="signup-form">
-    <h2>Create Account Mega Man X FanClub Account</h2>
-    <label for="username">Username</label>
-    <input type="text" id="username" name="username" required>
-    
-    <label for="email">Email</label>
-    <input type="email" id="email" name="email" required>
-    
-    <label for="password">Password</label>
-    <input type="password" id="password" name="password" required>
-    
-    <button type="submit">Sign Up</button>
-    <button type="reset">Clear Form</button>
-  </form>
+  
+  <form id="signup-form" autocomplete="off">
+  <input type="text" name="username" placeholder="Username" required>
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="password" name="password" placeholder="Password" autocomplete="new-password" required>
+  <button type="submit">Sign Up</button>
+</form>
+
+<script>
+  const form = document.getElementById('signup-form');
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault(); // Stops the page from reloading/navigating away
+
+    // Your submission logic goes here (e.g., sending data to an API)
+
+    // Clears all inputs back to their default empty state
+    form.reset(); 
+  });
+</script>
+
 </body>
 </html>
