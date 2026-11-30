@@ -111,10 +111,28 @@
 
     <!-- Submit Button -->
     <button type="submit">Submit Questionnare</button>
+    <button type="reset">Clear</button>
     <div class="success-message" id="successMessage">
          Thank you for Completing the Mega Man X Questionnare Mega Man X Fans!
     </div>
-</form>
+   </form>
+  <script>
+  const form = document.getElementById("surveyForm");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const response = await fetch(form.action || "/submit", {
+      method: "POST",
+      body: new FormData(form),
+    });
+
+    if (response.ok) {
+      form.reset();
+    }
+  });
+</script>
+            
 </div>
         
 </body>
