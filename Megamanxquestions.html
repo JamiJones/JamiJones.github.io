@@ -1,153 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Mega Man X Questions</title>
-    <style>
-        body {
-          font-family: "Comic Sans MS", "Comic Sans", cursive;
-          background: #f9f9f9;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          height: 100vh;
-          margin: 0;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mega Man X Questionnaire</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    .question { margin-bottom: 1.5rem; }
+    label { display: block; font-weight: bold; margin-bottom: 0.5rem; }
+    .inline-label { font-weight: normal; display: inline-block; margin-right: 1rem; }
+    input[type="text"], input[type="email"], select, textarea { width: 100%; padding: 0.5rem; box-sizing: border-box; }
+    button { padding: 0.75rem 1.5rem; background: #0969da; color: white; border: none; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
 
-        container {
-           background-color: white;
-           padding: 30px;
-           border-radius: 10px;
-           box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-           width: 500px;
-        }
+  <h1>Mega Man X Questionnaire</h1>
+  <p>Answer a few questions about the Mega Man X series.</p>
 
-        h2 {
-            text-align: center;
-            font-size: 24px;
-            color: #333;
-            margin-bottom:30px;
-        }
+  <!-- Back end for the Questionnaire -->
+  <form action="https://formsubmit.co" method="POST">
+    
+    
 
-        .question {
-            margin-bottom: 20px;
-        }
+    <!-- Single Choice (Radio Buttons) -->
+    <div class="question">
+      <label>2. How satisfied are you with our service?</label>
+      <label class="inline-label"><input type="radio" name="satisfaction" value="Satisfied" required> Satisfied</label>
+      <label class="inline-label"><input type="radio" name="satisfaction" value="Neutral"> Neutral</label>
+      <label class="inline-label"><input type="radio" name="satisfaction" value="Dissatisfied"> Dissatisfied</label>
+    </div>
 
-        label {
-            font-weight: bold;
-            font-size: 16px;
-        }
+    <!-- Multiple Choice (Checkboxes) -->
+    <div class="question">
+      <label>3. Which features do you use? (Select all that apply)</label>
+      <label class="inline-label"><input type="checkbox" name="features" value="Dashboard"> Dashboard</label>
+      <label class="inline-label"><input type="checkbox" name="features" value="Reports"> Reports</label>
+      <label class="inline-label"><input type="checkbox" name="features" value="API"> API</label>
+    </div>
 
-        input[type="text"], select, textarea {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-            font-size: 16px;
-        }
+    <!-- Dropdown Menu -->
+    <div class="question">
+      <label for="role">4. What is your primary role?</label>
+      <select id="role" name="role">
+        <option value="developer">Developer</option>
+        <option value="designer">Designer</option>
+        <option value="manager">Manager</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
 
-        input[type="radio"], input[type="checkbox"] {
-            margin-right: 10px;
-        }
+    <!-- Long Text Input -->
+    <div class="question">
+      <label for="comments">5. Any additional comments?</label>
+      <textarea id="comments" name="comments" rows="4"></textarea>
+    </div>
 
-        .rating label {
-            margin-right: 10px;
-        }
-
-        button {
-            background-color: #4CAF50;
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: background-color 0.3 ease;
-        }
-
-        button:hover {
-            background-color: #45a049;
-        }
-
-        .success-message {
-            text-align: center;
-            font-size: 16px;
-            color: green;
-            display: none;
-        }
-
-        /* Mobile Responsiveness */
-        @media (max-width: 600px) {
-            .container {
-                width: 90%
-                padding: 20px;
-            }
-
-            h2 {
-                font-size: 20px;
-            }
-
-        }
-        </style>
-    </head>
-    <body>
-         <nav>
-         <a href="index.html">Welcome Mega Man X Fan Club Page</a>
-         <a href="signup.html">Mega Man X Fan Club Sign up</a>
-        </nav>
-        <div class="container">
-            <h2>Mega Man X Questionnaire</h2>
-
-            <form id="survey-form" action="https://formsubmit.co" method="POST">
-  
-                <!-- Question 1 who is the main villain of Mega Man X1-x7-->
-                <div class="question">
-                 <p>1. Who is the main villain of Mega Man X1-7?</p>
-                 <p><label><input type="radio" name="answer" value="sigma" required> Sigma</label></p>
-                 <p><label><input type="radio" name="answer" value="Vile"> Vile</label></p>
-                 <p><label><input type="radio" name="answer" value="Colonel"> Colonel</label></p>
-                </div>
-
-  <!-- Submit & Reset Buttons -->
-  <button type="submit">Submit Questionnaire</button>
-  <button type="reset">Clear</button>
-
-  <!-- Hidden by default until successful submission -->
-  <div class="success-message" id="successMessage" style="display: none;">
-    Thank you for completing the Mega Man X Questionnaire, Mega Man X Fans!
-  </div>
-</form>
-
-<script>
-  const form = document.getElementById("survey-form");
-  const successMessage = document.getElementById("successMessage");
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const formData = new FormData(form);
-
-    try {
-      const response = await fetch(form.action || "/submit", {
-        method: "POST",
-        body: formData,
-      });
-
-      if (response.ok) {
-        form.reset();
-        successMessage.style.display = "block"; // Show success message
-      }
-    } catch (error) {
-      console.error("Submission failed:", error);
-    }
-  });
-
-  // Hide the success message again if the user clicks "Clear"
-  form.addEventListener("reset", () => {
-    successMessage.style.display = "none";
-  });
-</script>
+    <button type="submit">Submit Questionnaire</button>
+  </form>
 
 </body>
-</html> 
+</html>
