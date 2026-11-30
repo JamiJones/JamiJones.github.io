@@ -99,19 +99,16 @@
         </nav>
         <div class="container">
             <h2>Mega Man X Questionnaire</h2>
-          <form id="survey-form">
-  <!-- Question 1 who is the main villain of Mega Man X1-x7-->
-  <div class="question">
-    <p>1. Who is the main villain of Mega Man X1-7?</p>
-    <p><label><input type="radio" name="answer" value="sigma" required> Sigma</label></p>
-    <p><label><input type="radio" name="answer" value="Vile"> Vile</label></p>
-    <p><label><input type="radio" name="answer" value="Colonel"> Colonel</label></p>
-  </div>
 
-  <label>
-    Feedback:
-    <input type="text" name="feedback" />
-  </label>
+            <form id="survey-form" action="https://formsubmit.co" method="POST">
+  
+                <!-- Question 1 who is the main villain of Mega Man X1-x7-->
+                <div class="question">
+                 <p>1. Who is the main villain of Mega Man X1-7?</p>
+                 <p><label><input type="radio" name="answer" value="sigma" required> Sigma</label></p>
+                 <p><label><input type="radio" name="answer" value="Vile"> Vile</label></p>
+                 <p><label><input type="radio" name="answer" value="Colonel"> Colonel</label></p>
+                </div>
 
   <!-- Submit & Reset Buttons -->
   <button type="submit">Submit Questionnaire</button>
