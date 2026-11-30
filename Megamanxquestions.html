@@ -116,4 +116,39 @@
     </div>
 </form>
 </div>
-    </body>
+
+<script>
+     // Form Validation and success message 
+    const form= document.getElementById('surveyForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventLister('submit', function(event) {
+        event.preventDefault();
+
+        //Check if all required fields are filled 
+        const formData = new FormData(form);
+        let valid= true;
+
+
+        formData.forEach((value,key) => {
+            if (!value && document.querySelector(`[name="${fieldName}"]`)) {
+                valid ="false";
+            }
+        }};
+
+    if (valid) {
+        //Show success message 
+        form.reset(); //Reset form fields
+        successMessage.style,display = block;
+        setTimeout(() => {
+            successMessage.style.display = 'none';
+        }, 3000);
+    } else {
+        alert('Please fill out all required fields.');
+    }
+});
+</script>
+    
+    
+</body>
+</html> 
