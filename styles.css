@@ -22,6 +22,16 @@ font-family: "Comic Sans MS", "Comic Sans", cursive;
 font-size: 15px;
 }
 
+gallery.html {
+background:green;
+font-family: "Comic Sans MS", "Comic Sans", cursive;
+font-size: 15px;
+}
+
+body {
+  background: #87CEEB;
+}
+
 body {
   background: #87CEEB;
 }
