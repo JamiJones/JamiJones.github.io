@@ -2,7 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Mega Man X Questionnaire</title>
+<nav>
+  <a href="index.html">Welcome Mega Man X Fan Club Page</a>
+  <a href="signup.html">Mega Man X Fan Club Sign up</a>
+  <a href="Megamanxgamedisplay.html">Mega Man X Game Display</a>
+  </nav>
+  
+ <title>Mega Man X Questionnaire</title>
   <style>
     body { font-family: "Comic Sans MS", "Comic Sans", cursive; max-width: 500px; margin: 40px auto; }
     .option { display: block; margin: 10px 0; cursor: pointer; }
@@ -11,11 +17,6 @@
   </style>
 </head>
 <body>
-<nav>
-  <a href="index.html">Welcome Mega Man X Fan Club Page</a>
-  <a href="signup.html">Mega Man X Fan Club Sign up</a>
-  <a href="Megamanxgamedisplay.html">Mega Man X Game Display</a>
-  </nav>
   
   <h3>Who is the main villain of Mega Man X1-X7</h3>
   
@@ -28,6 +29,36 @@
     </label>
     <label class="option">
       <input type="radio" name="q1" value="c"> Colonel
+    </label>
+    
+    <button type="button" onclick="checkAnswer()">Submit Answer</button>
+
+     <h3>What villain became evil just to fight X?</h3>
+  
+  <form id="quizForm">
+    <label class="option">
+      <input type="radio" name="q1" value="a"> Magma Dragoon
+    </label>
+    <label class="option">
+      <input type="radio" name="q1" value="b"> Double
+    </label>
+    <label class="option">
+      <input type="radio" name="q1" value="c"> Jet Stingray
+    </label>
+
+    <button type="button" onclick="checkAnswer()">Submit Answer</button>
+
+     <h3>What is considered the hardest Mega Man X game?</h3>
+  
+  <form id="quizForm">
+    <label class="option">
+      <input type="radio" name="q1" value="a"> Mega Man X 6
+    </label>
+    <label class="option">
+      <input type="radio" name="q1" value="b"> Mega Man X 7
+    </label>
+    <label class="option">
+      <input type="radio" name="q1" value="c"> Mega Man X 8
     </label>
     
     <button type="button" onclick="checkAnswer()">Submit Answer</button>
