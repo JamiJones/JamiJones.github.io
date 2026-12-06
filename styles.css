@@ -38,3 +38,17 @@ body {
     transform: scale(0.8);
     box-shadow: 0 32px 75px rgba(68, 77, 136, 0.2);
 }
+
+.imageWraper {
+  width: 100%;
+  height:100%;
+  background: rgba(0,0,0,0.9);
+  position: fixed;
+  top: 0;
+  left: 0;
+  /* display: none; */
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+  z-index: 100;
+}
