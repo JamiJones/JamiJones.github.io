@@ -33,56 +33,60 @@
     <a href="Megamanxgamedisplay.html">Mega Man X Game Display</a>
   </nav>
     
-  <h3>Who is the main villain of Mega Man X1-X7</h3>
-  <form id="quizForm">
-    <label class="option">
-      <input type="radio" name="q1" value="a"> Sigma
-    </label>
-    <label class="option">
-      <input type="radio" name="q1" value="b"> Vile
-    </label>
-    <label class="option">
-      <input type="radio" name="q1" value="c"> Colonel
-    </label>
-    <button type="button" onclick="checkAnswer()">Submit Answer</button>
-    <p id="result1" class="result"></p>
-  </form> 
+    <form id="quizForm">
+    <div class="question-block">
+      <h3>1. Who is the main villain of Mega Man X1-X7?</h3>
+      <label class="option">
+        <input type="radio" name="q1" value="a"> Sigma
+      </label>
+      <label class="option">
+        <input type="radio" name="q1" value="b"> Vile
+      </label>
+      <label class="option">
+        <input type="radio" name="q1" value="c"> Colonel
+      </label>
+      <button type="button" onclick="checkQuestion('q1', 'a', 'result1')">Submit Answer</button>
+      <p id="result1" class="result"></p>
+    </div>
+
 
      <h3>What villain became evil just to fight X?</h3>
   
-  <form id="quizForm">
-    <label class="option">
-      <input type="radio" name="q2" value="a"> Magma Dragoon
-    </label>
-    <label class="option">
-      <input type="radio" name="q2" value="b"> Double
-    </label>
-    <label class="option">
-      <input type="radio" name="q2" value="c"> Jet Stingray
-    </label>
-<button type="button" onclick="checkAnswer()">Submit Answer</button>
-    <p id="result2" class="result"></p>
-  </form> 
+ <div class="question-block">
+      <h3>2. What villain became evil just to fight X?</h3>
+      <label class="option">
+        <input type="radio" name="q2" value="a"> Magma Dragoon
+      </label>
+      <label class="option">
+        <input type="radio" name="q2" value="b"> Double
+      </label>
+      <label class="option">
+        <input type="radio" name="q2" value="c"> Jet Stingray
+      </label>
+      <button type="button" onclick="checkQuestion('q2', 'a', 'result2')">Submit Answer</button>
+      <p id="result2" class="result"></p>
+    </div>
 
      <h3>What is considered the hardest Mega Man X game?</h3>
   
-  <form id="quizForm">
-    <label class="option">
-      <input type="radio" name="q3" value="a"> Mega Man X 6
-    </label>
-    <label class="option">
-      <input type="radio" name="q3" value="b"> Mega Man X 7
-    </label>
-    <label class="option">
-      <input type="radio" name="q3" value="c"> Mega Man X 8
-    </label>
-   <button type="button" onclick="checkAnswer()">Submit Answer</button>
-    <p id="result3" class="result"></p>
-  </form> 
+  <div class="question-block">
+      <h3>3. What is considered the hardest Mega Man X game?</h3>
+      <label class="option">
+        <input type="radio" name="q3" value="a"> Mega Man X 6
+      </label>
+      <label class="option">
+        <input type="radio" name="q3" value="b"> Mega Man X 7
+      </label>
+      <label class="option">
+        <input type="radio" name="q3" value="c"> Mega Man X 8
+      </label>
+      <button type="button" onclick="checkQuestion('q3', 'a', 'result3')">Submit Answer</button>
+      <p id="result3" class="result"></p>
+    </div>
+  </form>
 
   <script>
-    function checkAnswer() {
-      const correctAnswer = "a";
+    function checkQuestion(questionName, correctAnswer, resultId) {
       const selected = document.querySelector(`input[name="${questionName}"]:checked`);
       const resultText = document.getElementById(resultId);
 
@@ -101,7 +105,5 @@
       }
     }
   </script>
-
-
 </body>
 </html>
