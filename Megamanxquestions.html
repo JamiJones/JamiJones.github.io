@@ -3,24 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale= 1.0">
-<nav>
-  <a href="index.html">Welcome Mega Man X Fan Club Page</a>
-  <a href="signup.html">Mega Man X Fan Club Sign up</a>
-  <a href="Megamanxgamedisplay.html">Mega Man X Game Display</a>
-  </nav>
-  
- <title>Mega Man X Questionnaire</title>
+  <title>Mega Man X Questionnaire</title>
   <style>
-    body { font-family: "Comic Sans MS", "Comic Sans", cursive; max-width: 500px; margin: 40px auto; }
-    .option { display: block; margin: 10px 0; cursor: pointer; }
-    button { margin-top: 15px; padding: 8px 16px; cursor: pointer; }
-    #result { font-weight: bold; margin-top: 15px; }
+     body {
+      font-family: "Comic Sans MS", "Comic Sans", cursive;
+      max-width: 500px;
+      margin: 40px auto;
+    }
+    .option {
+      display: block;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+    button {
+      margin-top: 15px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    .result {
+      font-weight: bold;
+      margin-top: 10px;
+    }
   </style>
 </head>
 <body>
-  
+  <nav>
+    <a href="index.html">Welcome Mega Man X Fan Club Page</a>
+    <a href="signup.html">Mega Man X Fan Club Sign up</a>
+    <a href="Megamanxgamedisplay.html">Mega Man X Game Display</a>
+  </nav>
+    
   <h3>Who is the main villain of Mega Man X1-X7</h3>
-  
   <form id="quizForm">
     <label class="option">
       <input type="radio" name="q1" value="a"> Sigma
@@ -31,47 +44,47 @@
     <label class="option">
       <input type="radio" name="q1" value="c"> Colonel
     </label>
-    
     <button type="button" onclick="checkAnswer()">Submit Answer</button>
+    <p id="result1" class="result"></p>
+  </form> 
 
      <h3>What villain became evil just to fight X?</h3>
   
   <form id="quizForm">
     <label class="option">
-      <input type="radio" name="q1" value="a"> Magma Dragoon
+      <input type="radio" name="q2" value="a"> Magma Dragoon
     </label>
     <label class="option">
-      <input type="radio" name="q1" value="b"> Double
+      <input type="radio" name="q2" value="b"> Double
     </label>
     <label class="option">
-      <input type="radio" name="q1" value="c"> Jet Stingray
+      <input type="radio" name="q2" value="c"> Jet Stingray
     </label>
-
-    <button type="button" onclick="checkAnswer()">Submit Answer</button>
+<button type="button" onclick="checkAnswer()">Submit Answer</button>
+    <p id="result2" class="result"></p>
+  </form> 
 
      <h3>What is considered the hardest Mega Man X game?</h3>
   
   <form id="quizForm">
     <label class="option">
-      <input type="radio" name="q1" value="a"> Mega Man X 6
+      <input type="radio" name="q3" value="a"> Mega Man X 6
     </label>
     <label class="option">
-      <input type="radio" name="q1" value="b"> Mega Man X 7
+      <input type="radio" name="q3" value="b"> Mega Man X 7
     </label>
     <label class="option">
-      <input type="radio" name="q1" value="c"> Mega Man X 8
+      <input type="radio" name="q3" value="c"> Mega Man X 8
     </label>
-    
-    <button type="button" onclick="checkAnswer()">Submit Answer</button>
-  </form>
-
-  <p id="result"></p>
+   <button type="button" onclick="checkAnswer()">Submit Answer</button>
+    <p id="result3" class="result"></p>
+  </form> 
 
   <script>
     function checkAnswer() {
       const correctAnswer = "a";
-      const selected = document.querySelector('input[name="q1"]:checked');
-      const resultText = document.getElementById("result");
+      const selected = document.querySelector(`input[name="${questionName}"]:checked`);
+      const resultText = document.getElementById(resultId);
 
       if (!selected) {
         resultText.textContent = "Please select an option first.";
