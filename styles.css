@@ -10,6 +10,18 @@ font-family: "Comic Sans MS", "Comic Sans", cursive;
 font-size: 15px;
 }
 
+signup.html {
+background:green;
+font-family: "Comic Sans MS", "Comic Sans", cursive;
+font-size: 15px;
+}
+
+Megamanxquestions.html {
+background:green;
+font-family: "Comic Sans MS", "Comic Sans", cursive;
+font-size: 15px;
+}
+
 body {
   background: #87CEEB;
 }
@@ -63,6 +75,7 @@ body {
   top: 5%;
   right: 5%;
   font-size: 30px;
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
   color: #fff;
   cursor: pointer;
 }
