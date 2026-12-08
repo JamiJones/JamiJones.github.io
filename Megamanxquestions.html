@@ -89,6 +89,7 @@
     function checkQuestion(questionName, correctAnswer, resultId) {
       const selected = document.querySelector(`input[name="${questionName}"]:checked`);
       const resultText = document.getElementById(resultId);
+      alert('Thank you for answering some Mega Man X questions');
 
       if (!selected) {
         resultText.textContent = "Please select an option first.";
